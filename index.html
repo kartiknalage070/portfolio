@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kartik Nalage — Chemical Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  /* =================== RESET & BASE =================== */
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --bg: #050a0f;
+    --bg2: #080f17;
+    --bg3: #0c1520;
+    --surface: rgba(255,255,255,0.04);
+    --surface2: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(56,189,248,0.2);
+    --accent: #38bdf8;
+    --accent2: #0ea5e9;
+    --accent3: #06b6d4;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --purple: #8b5cf6;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --glow: 0 0 40px rgba(56,189,248,0.15);
+    --glow2: 0 0 80px rgba(56,189,248,0.08);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --r: 16px;
+    --r2: 24px;
+  }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  ::selection { background: rgba(56,189,248,0.3); color: #fff; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 99px; }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; }
+
+  /* =================== NOISE OVERLAY =================== */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  /* =================== NAVBAR =================== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(1rem, 5vw, 3rem);
+    height: 72px;
+    background: rgba(5,10,15,0.7);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(5,10,15,0.92);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-links { display: flex; gap: 2rem; align-items: center; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text2);
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    padding: 0.5rem 1.25rem;
+    background: linear-gradient(135deg, var(--accent2), var(--accent3));
+    border-radius: 99px;
+    color: #fff !important;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 0 20px rgba(56,189,248,0.3);
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(56,189,248,0.4) !important;
+    color: #fff !important;
+  }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    padding: 8px; background: none; border: none;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--text); border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 72px; left: 0; right: 0; z-index: 99;
+    background: rgba(8,15,23,0.98);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem 2rem;
+    flex-direction: column; gap: 1.25rem;
+    transform: translateY(-120%);
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .mobile-menu.open { transform: translateY(0); display: flex; }
+  .mobile-menu a {
+    font-size: 1rem; font-weight: 500; color: var(--text2);
+    padding: 0.75rem 0; border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--accent); }
+
+  /* =================== HERO =================== */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 6rem 2rem 4rem;
+  }
+  #particle-canvas {
+    position: absolute; inset: 0; z-index: 1;
+  }
+  .hero-bg-orbs {
+    position: absolute; inset: 0; z-index: 0;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(100px); opacity: 0.12;
+    animation: float 8s ease-in-out infinite;
+  }
+  .orb1 { width: 600px; height: 600px; background: radial-gradient(circle, #38bdf8, transparent); top: -200px; left: -200px; animation-delay: 0s; }
+  .orb2 { width: 500px; height: 500px; background: radial-gradient(circle, #8b5cf6, transparent); bottom: -100px; right: -100px; animation-delay: -3s; }
+  .orb3 { width: 400px; height: 400px; background: radial-gradient(circle, #10b981, transparent); top: 40%; left: 60%; animation-delay: -5s; }
+  @keyframes float {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(30px,-20px) scale(1.05); }
+    66% { transform: translate(-20px,30px) scale(0.97); }
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 900px; margin: 0 auto;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    background: rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.25);
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeInDown 0.8s ease both;
+  }
+  .hero-badge i { font-size: 0.75rem; }
+  .hero-avatar {
+    width: 120px; height: 120px; border-radius: 50%;
+    margin: 0 auto 2rem;
+    background: linear-gradient(135deg, var(--bg3), var(--bg2));
+    border: 2px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; color: var(--accent);
+    box-shadow: 0 0 40px rgba(56,189,248,0.2), 0 0 80px rgba(56,189,248,0.08);
+    animation: fadeInDown 0.8s 0.1s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-avatar::before {
+    content: '';
+    position: absolute; inset: -2px;
+    background: conic-gradient(from 0deg, var(--accent), var(--purple), var(--green), var(--accent));
+    border-radius: 50%; z-index: -1;
+    animation: spin 4s linear infinite;
+  }
+  .hero-avatar::after {
+    content: '';
+    position: absolute; inset: 2px;
+    background: var(--bg2); border-radius: 50%; z-index: 0;
+  }
+  .hero-avatar i { position: relative; z-index: 1; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  h1.hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+    animation: fadeInDown 0.8s 0.2s ease both;
+  }
+  .hero-name span {
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-title {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeInDown 0.8s 0.3s ease both;
+  }
+  .hero-typing-wrap {
+    min-height: 2rem;
+    margin-bottom: 2.5rem;
+    animation: fadeInDown 0.8s 0.4s ease both;
+  }
+  .hero-tagline {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--text2);
+    font-weight: 300;
+    max-width: 600px; margin: 0 auto;
+  }
+  #typing-text { color: var(--accent); font-weight: 500; }
+  .cursor { display: inline-block; width: 2px; height: 1.2em; background: var(--accent); vertical-align: middle; margin-left: 2px; animation: blink 0.75s step-end infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeInUp 0.8s 0.5s ease both;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.85rem 2rem;
+    border-radius: 99px;
+    font-weight: 600; font-size: 0.95rem;
+    cursor: pointer; border: none;
+    transition: all 0.3s ease;
+    position: relative; overflow: hidden;
+    font-family: var(--font-body);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent2), var(--accent3));
+    color: #fff;
+    box-shadow: 0 0 30px rgba(56,189,248,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(56,189,248,0.5); }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, #fff2, transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border2);
+  }
+  .btn-outline:hover {
+    background: rgba(56,189,248,0.08);
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-3px);
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: fadeInUp 1s 1s ease both;
+  }
+  .hero-scroll span { font-size: 0.75rem; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; }
+  .scroll-arrow {
+    width: 24px; height: 38px; border: 2px solid var(--border2);
+    border-radius: 12px; display: flex; justify-content: center; align-items: flex-start; padding-top: 6px;
+  }
+  .scroll-dot {
+    width: 4px; height: 8px; background: var(--accent); border-radius: 2px;
+    animation: scrollDown 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollDown { 0%{transform:translateY(0);opacity:1} 100%{transform:translateY(12px);opacity:0} }
+  @keyframes fadeInDown { from{opacity:0;transform:translateY(-30px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  /* =================== SECTIONS =================== */
+  section { padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 5vw, 3rem); position: relative; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-label::before, .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border2);
+    min-width: 20px;
+  }
+  h2.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+  .section-sub {
+    color: var(--text2); font-size: 1.05rem; max-width: 540px; margin-bottom: 3rem;
+  }
+
+  /* =================== ABOUT =================== */
+  #about { background: var(--bg2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-box {
+    width: 100%; aspect-ratio: 1;
+    max-width: 380px; margin: 0 auto;
+    border-radius: var(--r2);
+    background: linear-gradient(135deg, var(--bg3), var(--bg));
+    border: 1px solid var(--border2);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1rem;
+    font-size: 5rem; color: var(--accent);
+    position: relative; overflow: hidden;
+    box-shadow: var(--glow);
+  }
+  .about-img-box::before {
+    content: '';
+    position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(56,189,248,0.05) 60deg, transparent 120deg);
+    animation: spin 6s linear infinite;
+  }
+  .about-img-box span {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700;
+    color: var(--text2); letter-spacing: 0.05em;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 2rem;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 1rem 1.25rem;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .stat-card:hover { border-color: var(--border2); background: var(--surface2); transform: translateY(-3px); }
+  .stat-card .num {
+    font-family: var(--font-display);
+    font-size: 1.8rem; font-weight: 800;
+    color: var(--accent); line-height: 1;
+  }
+  .stat-card .label { font-size: 0.8rem; color: var(--text3); margin-top: 0.25rem; }
+  .about-text p {
+    color: var(--text2); margin-bottom: 1.25rem; font-size: 1.05rem; line-height: 1.8;
+  }
+  .about-text p strong { color: var(--accent); font-weight: 600; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .tag {
+    padding: 0.35rem 0.9rem;
+    background: rgba(56,189,248,0.08);
+    border: 1px solid rgba(56,189,248,0.2);
+    border-radius: 99px;
+    font-size: 0.8rem; color: var(--accent); font-weight: 500;
+  }
+
+  /* =================== SKILLS =================== */
+  #skills { background: var(--bg); }
+  .skills-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .skills-col h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--text); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .skills-col h3 i { color: var(--accent); font-size: 1rem; }
+  .skill-item { margin-bottom: 1.5rem; }
+  .skill-head { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+  .skill-name { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+  .skill-pct { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+  .skill-bar {
+    height: 6px; background: var(--surface2);
+    border-radius: 99px; overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 0 10px rgba(56,189,248,0.5);
+  }
+  .soft-skills { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .soft-card {
+    flex: 1; min-width: 140px;
+    padding: 1.5rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+  .soft-card:hover {
+    border-color: var(--border2);
+    background: var(--surface2);
+    transform: translateY(-4px);
+    box-shadow: var(--glow);
+  }
+  .soft-card i {
+    font-size: 1.75rem; color: var(--accent);
+    margin-bottom: 0.75rem; display: block;
+  }
+  .soft-card span { font-size: 0.85rem; font-weight: 500; color: var(--text2); }
+
+  /* =================== PROJECTS =================== */
+  #projects { background: var(--bg2); }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    overflow: hidden;
+    transition: all 0.4s ease;
+    position: relative;
+  }
+  .project-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), var(--glow);
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent3), var(--purple));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover::before { opacity: 1; }
+  .project-header {
+    padding: 2rem 2rem 1rem;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .project-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; color: var(--accent);
+  }
+  .project-badge {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.3rem 0.75rem; border-radius: 99px;
+  }
+  .badge-green { background: rgba(16,185,129,0.12); color: var(--green); border: 1px solid rgba(16,185,129,0.2); }
+  .badge-blue { background: rgba(56,189,248,0.1); color: var(--accent); border: 1px solid rgba(56,189,248,0.2); }
+  .badge-purple { background: rgba(139,92,246,0.12); color: var(--purple); border: 1px solid rgba(139,92,246,0.2); }
+  .project-body { padding: 0 2rem 1.5rem; }
+  .project-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 700;
+    color: #fff; margin-bottom: 0.75rem;
+  }
+  .project-body p { font-size: 0.9rem; color: var(--text2); line-height: 1.7; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
+  .tech-pill {
+    font-size: 0.72rem; font-weight: 600;
+    padding: 0.2rem 0.6rem; border-radius: 99px;
+    background: var(--surface2); color: var(--text3);
+    border: 1px solid var(--border);
+  }
+  .project-footer {
+    padding: 1rem 2rem 1.5rem;
+    display: flex; gap: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+  .btn-sm {
+    padding: 0.5rem 1.1rem;
+    font-size: 0.82rem; font-weight: 600;
+    border-radius: 99px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    transition: all 0.3s ease; border: none;
+    font-family: var(--font-body);
+  }
+  .btn-sm-primary {
+    background: linear-gradient(135deg, var(--accent2), var(--accent3));
+    color: #fff; box-shadow: 0 0 15px rgba(56,189,248,0.2);
+  }
+  .btn-sm-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(56,189,248,0.4); }
+  .btn-sm-ghost {
+    background: transparent; color: var(--text2);
+    border: 1px solid var(--border);
+  }
+  .btn-sm-ghost:hover { border-color: var(--border2); color: var(--accent); transform: translateY(-2px); }
+
+  /* =================== EDUCATION =================== */
+  #education { background: var(--bg); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, var(--accent), var(--purple), transparent);
+  }
+  .timeline-item {
+    position: relative; padding: 0 0 2.5rem 2rem;
+    opacity: 0; transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-dot {
+    position: absolute; left: -2rem; top: 0.25rem;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--accent); border: 3px solid var(--bg);
+    box-shadow: 0 0 12px rgba(56,189,248,0.6);
+    transform: translateX(-50%);
+    margin-left: 1px;
+  }
+  .timeline-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    padding: 1.75rem 2rem;
+    transition: all 0.3s ease;
+  }
+  .timeline-card:hover { border-color: var(--border2); box-shadow: var(--glow); }
+  .timeline-card .institution {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 0.25rem;
+  }
+  .timeline-card .course {
+    color: var(--accent); font-weight: 500; margin-bottom: 0.5rem;
+  }
+  .timeline-card .duration {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.8rem; color: var(--text3);
+    background: var(--surface2); padding: 0.25rem 0.75rem;
+    border-radius: 99px; border: 1px solid var(--border);
+  }
+  .timeline-card .desc { margin-top: 1rem; color: var(--text2); font-size: 0.9rem; }
+  .edu-courses { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+
+  /* =================== RESUME =================== */
+  #resume {
+    background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%);
+    text-align: center;
+  }
+  .resume-inner {
+    max-width: 700px; margin: 0 auto;
+    padding: 4rem 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--r2);
+    position: relative; overflow: hidden;
+    box-shadow: var(--glow2);
+  }
+  .resume-inner::before {
+    content: ''; position: absolute;
+    inset: -100px; z-index: 0;
+    background: radial-gradient(ellipse at center, rgba(56,189,248,0.05), transparent 70%);
+  }
+  .resume-inner > * { position: relative; z-index: 1; }
+  .resume-icon { font-size: 3.5rem; color: var(--accent); margin-bottom: 1.5rem; }
+  .resume-inner h2 {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: 0.75rem;
+  }
+  .resume-inner p { color: var(--text2); margin-bottom: 2rem; }
+  .resume-meta { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .resume-meta-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--text3); }
+  .resume-meta-item i { color: var(--accent); }
+
+  /* =================== CALCULATOR =================== */
+  #calculator { background: var(--bg2); }
+  .calc-container {
+    max-width: 600px; margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    overflow: hidden;
+    box-shadow: var(--glow2);
+  }
+  .calc-tabs {
+    display: flex; background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+  }
+  .calc-tab {
+    flex: 1; padding: 1rem; text-align: center;
+    font-size: 0.85rem; font-weight: 600; color: var(--text3);
+    cursor: pointer; transition: all 0.2s;
+    border: none; background: transparent;
+    font-family: var(--font-body);
+  }
+  .calc-tab.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+  .calc-tab:hover:not(.active) { color: var(--text2); }
+  .calc-body { padding: 2rem; display: none; }
+  .calc-body.active { display: block; }
+  .calc-body h3 {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700; color: var(--text);
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .calc-body h3 i { color: var(--accent); }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 500; color: var(--text2); margin-bottom: 0.4rem; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 0.75rem 1rem;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text);
+    font-size: 0.9rem; font-family: var(--font-body);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56,189,248,0.1);
+  }
+  .form-group select option { background: var(--bg3); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .calc-result {
+    margin-top: 1.25rem; padding: 1.25rem;
+    background: rgba(56,189,248,0.06);
+    border: 1px solid rgba(56,189,248,0.2);
+    border-radius: 12px;
+    text-align: center; display: none;
+  }
+  .calc-result .result-val {
+    font-family: var(--font-display);
+    font-size: 1.8rem; font-weight: 800; color: var(--accent);
+  }
+  .calc-result .result-label { font-size: 0.8rem; color: var(--text3); margin-top: 0.25rem; }
+  .calc-result.show { display: block; animation: fadeInUp 0.3s ease; }
+
+  /* =================== CONTACT =================== */
+  #contact { background: var(--bg); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 3rem; align-items: start;
+  }
+  .contact-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 1rem;
+  }
+  .contact-info p { color: var(--text2); margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    transition: all 0.3s ease; cursor: pointer;
+  }
+  .contact-link:hover { border-color: var(--border2); transform: translateX(4px); background: var(--surface2); }
+  .contact-link-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; color: var(--accent); flex-shrink: 0;
+  }
+  .contact-link-info .clabel { font-size: 0.75rem; color: var(--text3); }
+  .contact-link-info .cvalue { font-size: 0.9rem; color: var(--text); font-weight: 500; }
+  .social-row { display: flex; gap: 0.75rem; margin-top: 2rem; }
+  .social-btn {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; color: var(--text2);
+    transition: all 0.3s ease; cursor: pointer;
+  }
+  .social-btn:hover { background: rgba(56,189,248,0.1); border-color: var(--border2); color: var(--accent); transform: translateY(-3px); }
+  .contact-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    padding: 2rem;
+  }
+  .contact-form h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 1.5rem;
+  }
+  .contact-form textarea {
+    width: 100%; padding: 0.85rem 1rem;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 12px; color: var(--text);
+    font-size: 0.9rem; font-family: var(--font-body);
+    resize: vertical; min-height: 120px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none; display: block; box-sizing: border-box;
+  }
+  .contact-form textarea:focus {
+    border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.1);
+  }
+  .form-success {
+    padding: 1rem; background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.3); border-radius: 10px;
+    color: var(--green); font-size: 0.9rem; font-weight: 500;
+    text-align: center; display: none; margin-top: 1rem;
+  }
+  .form-success.show { display: block; animation: fadeInUp 0.3s ease; }
+
+  /* =================== FOOTER =================== */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 2rem clamp(1rem, 5vw, 3rem);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy { font-size: 0.85rem; color: var(--text3); }
+  .footer-copy span { color: var(--accent); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.85rem; color: var(--text3); transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* =================== SCROLL ANIMATIONS =================== */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+  .reveal-scale { opacity: 0; transform: scale(0.92); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+  /* =================== RESPONSIVE =================== */
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: flex; transform: translateY(-120%); }
+    .mobile-menu.open { transform: translateY(0); }
+  }
+  @media (max-width: 600px) {
+    .hero-btns { flex-direction: column; align-items: center; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .resume-meta { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">KN.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#calculator">Tools</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#skills" class="mobile-link">Skills</a>
+  <a href="#projects" class="mobile-link">Projects</a>
+  <a href="#education" class="mobile-link">Education</a>
+  <a href="#calculator" class="mobile-link">Tools</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fa-solid fa-flask"></i> Chemical Engineering Portfolio</div>
+    <div class="hero-avatar"><i class="fa-solid fa-user"></i></div>
+    <h1 class="hero-name"><span>Kartik Nalage</span></h1>
+    <div class="hero-title">Chemical Engineering Student</div>
+    <div class="hero-typing-wrap">
+      <p class="hero-tagline">
+        <span id="typing-text"></span><span class="cursor"></span>
+      </p>
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> View Projects</a>
+      <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-arrow"><div class="scroll-dot"></div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal-left">
+        <div class="about-img-box">
+          <i class="fa-solid fa-atom"></i>
+          <span>Kartik Nalage</span>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="num">3+</div>
+            <div class="label">Projects</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">5+</div>
+            <div class="label">Skills</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">2+</div>
+            <div class="label">Years Study</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">10+</div>
+            <div class="label">Courses</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <div class="section-label"><i class="fa-solid fa-circle-info"></i> About Me</div>
+        <h2 class="section-title">Turning Chemistry Into <br>Real Solutions</h2>
+        <p>Hi! I'm <strong>Kartik Nalage</strong>, a passionate Chemical Engineering student with a deep curiosity for how matter and energy interact at every scale — from molecular reactions to industrial-scale processes.</p>
+        <p>I'm driven by challenges at the intersection of <strong>process design</strong>, <strong>sustainability</strong>, and <strong>computational modeling</strong>. My goal is to engineer a cleaner, more efficient world through innovative chemical solutions.</p>
+        <p>When I'm not studying thermodynamics or running simulations, I explore applications of <strong>Python and MATLAB</strong> to automate process calculations and visualize complex chemical data.</p>
+        <div class="about-tags">
+          <span class="tag">Process Design</span>
+          <span class="tag">Sustainability</span>
+          <span class="tag">Research</span>
+          <span class="tag">Simulation</span>
+          <span class="tag">Innovation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label"><i class="fa-solid fa-gear"></i> Expertise</div>
+    <h2 class="section-title reveal">Skills & Competencies</h2>
+    <p class="section-sub reveal">A blend of technical engineering knowledge and collaborative, analytical mindset.</p>
+    <div class="skills-grid">
+      <div class="skills-col reveal-left">
+        <h3><i class="fa-solid fa-microchip"></i> Technical Skills</h3>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">Process Design & Simulation</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">Thermodynamics</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">Fluid Mechanics</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">MATLAB</span><span class="skill-pct">75%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">Python</span><span class="skill-pct">70%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span class="skill-name">Heat & Mass Transfer</span><span class="skill-pct">82%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+        </div>
+      </div>
+      <div class="skills-col reveal-right">
+        <h3><i class="fa-solid fa-users"></i> Soft Skills</h3>
+        <div class="soft-skills">
+          <div class="soft-card"><i class="fa-solid fa-lightbulb"></i><span>Problem Solving</span></div>
+          <div class="soft-card"><i class="fa-solid fa-people-group"></i><span>Teamwork</span></div>
+          <div class="soft-card"><i class="fa-solid fa-chart-line"></i><span>Analytical Thinking</span></div>
+          <div class="soft-card"><i class="fa-solid fa-comments"></i><span>Communication</span></div>
+          <div class="soft-card"><i class="fa-solid fa-clock"></i><span>Time Management</span></div>
+          <div class="soft-card"><i class="fa-solid fa-magnifying-glass"></i><span>Research</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label"><i class="fa-solid fa-folder-open"></i> Portfolio</div>
+    <h2 class="section-title reveal">Featured Projects</h2>
+    <p class="section-sub reveal">Real-world engineering challenges tackled with science, creativity, and data.</p>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon"><i class="fa-solid fa-droplet"></i></div>
+          <span class="project-badge badge-green">Sustainability</span>
+        </div>
+        <div class="project-body">
+          <h3>Water Purification System</h3>
+          <p>Designed a multi-stage water purification system integrating coagulation, filtration, and UV disinfection stages. Modeled mass balances and removal efficiencies using Python, targeting a 99.8% contaminant removal rate.</p>
+          <div class="project-tech">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">Mass Balance</span>
+            <span class="tech-pill">Process Flow</span>
+            <span class="tech-pill">Sustainability</span>
+          </div>
+        </div>
+        <div class="project-footer">
+          <button class="btn-sm btn-sm-primary"><i class="fa-solid fa-eye"></i> View Project</button>
+          <button class="btn-sm btn-sm-ghost"><i class="fa-brands fa-github"></i> GitHub</button>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="transition-delay:0.1s">
+        <div class="project-header">
+          <div class="project-icon" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.2);color:var(--gold)"><i class="fa-solid fa-temperature-half"></i></div>
+          <span class="project-badge badge-blue">Heat Transfer</span>
+        </div>
+        <div class="project-body">
+          <h3>Shell & Tube Heat Exchanger</h3>
+          <p>Designed and optimized a shell-and-tube heat exchanger for an industrial cooling application. Performed LMTD calculations, NTU-effectiveness analysis, and pressure drop computations using MATLAB to maximize thermal efficiency.</p>
+          <div class="project-tech">
+            <span class="tech-pill">MATLAB</span>
+            <span class="tech-pill">LMTD Method</span>
+            <span class="tech-pill">Thermal Design</span>
+            <span class="tech-pill">Optimization</span>
+          </div>
+        </div>
+        <div class="project-footer">
+          <button class="btn-sm btn-sm-primary"><i class="fa-solid fa-eye"></i> View Project</button>
+          <button class="btn-sm btn-sm-ghost"><i class="fa-brands fa-github"></i> GitHub</button>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="transition-delay:0.2s">
+        <div class="project-header">
+          <div class="project-icon" style="background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.2);color:var(--purple)"><i class="fa-solid fa-flask-vial"></i></div>
+          <span class="project-badge badge-purple">Simulation</span>
+        </div>
+        <div class="project-body">
+          <h3>Chemical Process Simulation</h3>
+          <p>Simulated a continuous stirred-tank reactor (CSTR) for an exothermic reaction using differential equations in Python. Performed sensitivity analysis on temperature, concentration, and residence time to find optimal operating conditions.</p>
+          <div class="project-tech">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">ODE Solving</span>
+            <span class="tech-pill">CSTR</span>
+            <span class="tech-pill">Sensitivity Analysis</span>
+          </div>
+        </div>
+        <div class="project-footer">
+          <button class="btn-sm btn-sm-primary"><i class="fa-solid fa-eye"></i> View Project</button>
+          <button class="btn-sm btn-sm-ghost"><i class="fa-brands fa-github"></i> GitHub</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label"><i class="fa-solid fa-graduation-cap"></i> Education</div>
+    <h2 class="section-title reveal">Academic Journey</h2>
+    <p class="section-sub reveal">Building a strong foundation in chemical engineering principles and applied sciences.</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="institution">Your College / University Name</div>
+          <div class="course">Bachelor of Engineering — Chemical Engineering</div>
+          <div class="duration"><i class="fa-regular fa-calendar"></i> 2022 – 2026 (Expected)</div>
+          <div class="desc">Pursuing a comprehensive degree covering core chemical engineering subjects including thermodynamics, fluid mechanics, heat & mass transfer, reaction engineering, and process design.</div>
+          <div class="edu-courses">
+            <span class="tag">Thermodynamics</span>
+            <span class="tag">Fluid Mechanics</span>
+            <span class="tag">Reaction Engineering</span>
+            <span class="tag">Process Control</span>
+            <span class="tag">Mass Transfer</span>
+            <span class="tag">Heat Transfer</span>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--purple);box-shadow:0 0 12px rgba(139,92,246,0.6)"></div>
+        <div class="timeline-card">
+          <div class="institution">Higher Secondary School Name</div>
+          <div class="course">HSC — Science (PCM)</div>
+          <div class="duration"><i class="fa-regular fa-calendar"></i> 2020 – 2022</div>
+          <div class="desc">Completed higher secondary education with a focus on Physics, Chemistry, and Mathematics, building the analytical foundation for engineering studies.</div>
+          <div class="edu-courses">
+            <span class="tag">Physics</span>
+            <span class="tag">Chemistry</span>
+            <span class="tag">Mathematics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="container">
+    <div class="resume-inner reveal-scale">
+      <div class="resume-icon"><i class="fa-solid fa-file-lines"></i></div>
+      <h2>Download My Resume</h2>
+      <p>Get a detailed overview of my academic background, skills, projects, and achievements in a single PDF.</p>
+      <div class="resume-meta">
+        <div class="resume-meta-item"><i class="fa-solid fa-file-pdf"></i> PDF Format</div>
+        <div class="resume-meta-item"><i class="fa-solid fa-arrows-up-down"></i> Updated 2024</div>
+        <div class="resume-meta-item"><i class="fa-solid fa-weight-hanging"></i> ~200 KB</div>
+      </div>
+      <a href="resume.pdf" target="_blank">
+    <button class="btn">View Resume</button>
+</a>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR / TOOLS -->
+<section id="calculator">
+  <div class="container">
+    <div class="section-label"><i class="fa-solid fa-calculator"></i> Interactive Tool</div>
+    <h2 class="section-title reveal">Chemical Engineering Calculator</h2>
+    <p class="section-sub reveal">Handy engineering calculators built right into the portfolio.</p>
+    <div class="calc-container reveal-scale">
+      <div class="calc-tabs">
+        <button class="calc-tab active" onclick="switchTab('unit')">Unit Converter</button>
+        <button class="calc-tab" onclick="switchTab('ideal')">Ideal Gas Law</button>
+        <button class="calc-tab" onclick="switchTab('reynolds')">Reynolds Number</button>
+      </div>
+
+      <!-- UNIT CONVERTER -->
+      <div class="calc-body active" id="tab-unit">
+        <h3><i class="fa-solid fa-arrows-rotate"></i> Temperature & Pressure Converter</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Value</label>
+            <input type="number" id="unit-val" placeholder="Enter value" oninput="convertUnit()">
+          </div>
+          <div class="form-group">
+            <label>From</label>
+            <select id="unit-from" onchange="convertUnit()">
+              <optgroup label="Temperature">
+                <option value="C">°C (Celsius)</option>
+                <option value="F">°F (Fahrenheit)</option>
+                <option value="K">K (Kelvin)</option>
+              </optgroup>
+              <optgroup label="Pressure">
+                <option value="Pa">Pa (Pascal)</option>
+                <option value="bar">bar</option>
+                <option value="atm">atm</option>
+                <option value="psi">psi</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>To</label>
+            <select id="unit-to" onchange="convertUnit()">
+              <optgroup label="Temperature">
+                <option value="K">K (Kelvin)</option>
+                <option value="C">°C (Celsius)</option>
+                <option value="F">°F (Fahrenheit)</option>
+              </optgroup>
+              <optgroup label="Pressure">
+                <option value="atm">atm</option>
+                <option value="bar">bar</option>
+                <option value="Pa">Pa (Pascal)</option>
+                <option value="psi">psi</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <div class="calc-result" id="unit-result">
+          <div class="result-val" id="unit-ans">—</div>
+          <div class="result-label" id="unit-label">Result</div>
+        </div>
+      </div>
+
+      <!-- IDEAL GAS -->
+      <div class="calc-body" id="tab-ideal">
+        <h3><i class="fa-solid fa-wind"></i> Ideal Gas Law — PV = nRT</h3>
+        <p style="font-size:0.82rem;color:var(--text3);margin-bottom:1rem;">Leave one field blank to calculate it.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Pressure P (atm)</label>
+            <input type="number" id="ig-P" placeholder="e.g. 1.0">
+          </div>
+          <div class="form-group">
+            <label>Volume V (L)</label>
+            <input type="number" id="ig-V" placeholder="e.g. 22.4">
+          </div>
+          <div class="form-group">
+            <label>Moles n (mol)</label>
+            <input type="number" id="ig-n" placeholder="e.g. 1.0">
+          </div>
+          <div class="form-group">
+            <label>Temperature T (K)</label>
+            <input type="number" id="ig-T" placeholder="e.g. 273.15">
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="calcIdealGas()" style="margin-top:0.5rem"><i class="fa-solid fa-equals"></i> Calculate</button>
+        <div class="calc-result" id="ig-result">
+          <div class="result-val" id="ig-ans">—</div>
+          <div class="result-label" id="ig-label">Result</div>
+        </div>
+      </div>
+
+      <!-- REYNOLDS NUMBER -->
+      <div class="calc-body" id="tab-reynolds">
+        <h3><i class="fa-solid fa-water"></i> Reynolds Number — Re = ρvD/μ</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Density ρ (kg/m³)</label>
+            <input type="number" id="re-rho" placeholder="e.g. 1000">
+          </div>
+          <div class="form-group">
+            <label>Velocity v (m/s)</label>
+            <input type="number" id="re-v" placeholder="e.g. 2.0">
+          </div>
+          <div class="form-group">
+            <label>Diameter D (m)</label>
+            <input type="number" id="re-D" placeholder="e.g. 0.05">
+          </div>
+          <div class="form-group">
+            <label>Dynamic Viscosity μ (Pa·s)</label>
+            <input type="number" id="re-mu" placeholder="e.g. 0.001">
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="calcReynolds()" style="margin-top:0.5rem"><i class="fa-solid fa-equals"></i> Calculate Re</button>
+        <div class="calc-result" id="re-result">
+          <div class="result-val" id="re-ans">—</div>
+          <div class="result-label" id="re-label">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label"><i class="fa-solid fa-envelope"></i> Get In Touch</div>
+    <h2 class="section-title reveal">Let's Connect</h2>
+    <p class="section-sub reveal">I'm open to collaborations, internships, and research opportunities. Drop a message!</p>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <h3>Say Hello 👋</h3>
+        <p>Whether it's a project collaboration, internship inquiry, or just a chat about chemical engineering — I'd love to hear from you.</p>
+        <div class="contact-links">
+          <div class="contact-link">
+            <div class="contact-link-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-link-info">
+              <div class="clabel">Email</div>
+              <div class="cvalue">kartik.nalage@email.com</div>
+            </div>
+          </div>
+          <div class="contact-link">
+            <div class="contact-link-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="contact-link-info">
+              <div class="clabel">Location</div>
+              <div class="cvalue">Satara,Maharashtra, India</div>
+            </div>
+          </div>
+        </div>
+        <div class="social-row">
+          <a href="#" class="social-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="social-btn" title="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#" class="social-btn" title="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="social-btn" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="contact-form reveal-right">
+        <h3>Send a Message</h3>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="cf-name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="cf-email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" id="cf-subject" placeholder="What's this about?">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="cf-message" placeholder="Write your message here..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="sendMessage()" style="width:100%;justify-content:center">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+        <div class="form-success" id="form-success">
+          <i class="fa-solid fa-circle-check"></i> Message sent! I'll get back to you soon.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2024 <span>Kartik Nalage</span> · Chemical Engineering</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+// =================== PARTICLES ===================
+const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+
+function initParticles() {
+  particles = [];
+  const count = Math.floor((canvas.width * canvas.height) / 14000);
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      size: Math.random() * 1.5 + 0.3,
+      opacity: Math.random() * 0.5 + 0.1,
+    });
+  }
+}
+initParticles();
+
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach((p, i) => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(56,189,248,${p.opacity})`;
+    ctx.fill();
+    // connections
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[j].x - p.x, dy = particles[j].y - p.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(56,189,248,${0.08 * (1 - dist/100)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// =================== NAVBAR ===================
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// =================== HAMBURGER ===================
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+// =================== TYPING ANIMATION ===================
+const phrases = [
+  "Designing Sustainable Chemical Processes",
+  "Turning Reactions into Solutions",
+  "Modeling the Future of Energy",
+  "Engineering a Greener Tomorrow",
+  "Simulating Complex Fluid Dynamics"
+];
+let phraseIdx = 0, charIdx = 0, deleting = false;
+const typingEl = document.getElementById('typing-text');
+
+function type() {
+  const current = phrases[phraseIdx];
+  if (!deleting) {
+    typingEl.textContent = current.slice(0, ++charIdx);
+    if (charIdx === current.length) {
+      deleting = true;
+      setTimeout(type, 2200);
+      return;
+    }
+  } else {
+    typingEl.textContent = current.slice(0, --charIdx);
+    if (charIdx === 0) {
+      deleting = false;
+      phraseIdx = (phraseIdx + 1) % phrases.length;
+    }
+  }
+  setTimeout(type, deleting ? 45 : 70);
+}
+type();
+
+// =================== SCROLL REVEAL ===================
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .timeline-item');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // trigger skill bars
+      e.target.querySelectorAll('.skill-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+// Also trigger skill bars when skills section is visible
+const skillSection = document.getElementById('skills');
+const skillObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    document.querySelectorAll('.skill-fill').forEach(bar => {
+      bar.style.width = bar.dataset.width + '%';
+    });
+  }
+}, { threshold: 0.2 });
+skillObserver.observe(skillSection);
+
+// =================== CALCULATOR ===================
+function switchTab(name) {
+  document.querySelectorAll('.calc-tab').forEach((t,i) => {
+    const names = ['unit','ideal','reynolds'];
+    t.classList.toggle('active', names[i] === name);
+  });
+  document.querySelectorAll('.calc-body').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+// Unit Converter
+function convertUnit() {
+  const val = parseFloat(document.getElementById('unit-val').value);
+  const from = document.getElementById('unit-from').value;
+  const to = document.getElementById('unit-to').value;
+  const res = document.getElementById('unit-result');
+  const ans = document.getElementById('unit-ans');
+  const lbl = document.getElementById('unit-label');
+  if (isNaN(val)) { res.classList.remove('show'); return; }
+  const tempSet = new Set(['C','F','K']);
+  const presSet = new Set(['Pa','bar','atm','psi']);
+  if ((tempSet.has(from) && presSet.has(to)) || (presSet.has(from) && tempSet.has(to))) {
+    ans.textContent = 'Incompatible';
+    lbl.textContent = 'Cannot mix temperature and pressure';
+    res.classList.add('show');
+    return;
+  }
+  let result, unitLabel;
+  if (tempSet.has(from)) {
+    let kelvin;
+    if (from === 'C') kelvin = val + 273.15;
+    else if (from === 'F') kelvin = (val - 32) * 5/9 + 273.15;
+    else kelvin = val;
+    if (to === 'C') result = kelvin - 273.15;
+    else if (to === 'F') result = (kelvin - 273.15) * 9/5 + 32;
+    else result = kelvin;
+    unitLabel = to === 'C' ? '°C' : to === 'F' ? '°F' : 'K';
+  } else {
+    let pa;
+    if (from === 'Pa') pa = val;
+    else if (from === 'bar') pa = val * 1e5;
+    else if (from === 'atm') pa = val * 101325;
+    else pa = val * 6894.76;
+    if (to === 'Pa') result = pa;
+    else if (to === 'bar') result = pa / 1e5;
+    else if (to === 'atm') result = pa / 101325;
+    else result = pa / 6894.76;
+    unitLabel = to;
+  }
+  ans.textContent = result.toFixed(4) + ' ' + unitLabel;
+  lbl.textContent = `${val} ${from} = ${result.toFixed(4)} ${unitLabel}`;
+  res.classList.add('show');
+}
+
+// Ideal Gas Law: PV = nRT, R = 0.08206 L·atm/(mol·K)
+function calcIdealGas() {
+  const R = 0.08206;
+  const P = parseFloat(document.getElementById('ig-P').value);
+  const V = parseFloat(document.getElementById('ig-V').value);
+  const n = parseFloat(document.getElementById('ig-n').value);
+  const T = parseFloat(document.getElementById('ig-T').value);
+  const res = document.getElementById('ig-result');
+  const ans = document.getElementById('ig-ans');
+  const lbl = document.getElementById('ig-label');
+  const blanks = [isNaN(P),isNaN(V),isNaN(n),isNaN(T)];
+  const blankCount = blanks.filter(Boolean).length;
+  if (blankCount !== 1) {
+    ans.textContent = 'Error';
+    lbl.textContent = 'Leave exactly one field blank to solve';
+    res.classList.add('show'); return;
+  }
+  let result, label;
+  if (blanks[0]) { result = (n * R * T) / V; label = `P = ${result.toFixed(4)} atm`; }
+  else if (blanks[1]) { result = (n * R * T) / P; label = `V = ${result.toFixed(4)} L`; }
+  else if (blanks[2]) { result = (P * V) / (R * T); label = `n = ${result.toFixed(4)} mol`; }
+  else { result = (P * V) / (n * R); label = `T = ${result.toFixed(4)} K`; }
+  ans.textContent = label;
+  lbl.textContent = 'Ideal Gas: PV = nRT (R = 0.08206 L·atm/mol·K)';
+  res.classList.add('show');
+}
+
+// Reynolds Number
+function calcReynolds() {
+  const rho = parseFloat(document.getElementById('re-rho').value);
+  const v = parseFloat(document.getElementById('re-v').value);
+  const D = parseFloat(document.getElementById('re-D').value);
+  const mu = parseFloat(document.getElementById('re-mu').value);
+  const res = document.getElementById('re-result');
+  const ans = document.getElementById('re-ans');
+  const lbl = document.getElementById('re-label');
+  if ([rho,v,D,mu].some(isNaN)) {
+    ans.textContent = 'Error'; lbl.textContent = 'Please fill all fields.';
+    res.classList.add('show'); return;
+  }
+  const Re = (rho * v * D) / mu;
+  ans.textContent = `Re = ${Re.toFixed(1)}`;
+  let regime;
+  if (Re < 2300) regime = '✅ Laminar Flow (Re < 2300)';
+  else if (Re < 4000) regime = '⚠️ Transitional Flow (2300 < Re < 4000)';
+  else regime = '🌀 Turbulent Flow (Re > 4000)';
+  lbl.textContent = regime;
+  res.classList.add('show');
+}
+
+// =================== CONTACT FORM ===================
+function sendMessage() {
+  const name = document.getElementById('cf-name').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  const msg = document.getElementById('cf-message').value.trim();
+  if (!name || !email || !msg) {
+    alert('Please fill in your name, email, and message.');
+    return;
+  }
+  const successEl = document.getElementById('form-success');
+  successEl.classList.add('show');
+  document.getElementById('cf-name').value = '';
+  document.getElementById('cf-email').value = '';
+  document.getElementById('cf-subject').value = '';
+  document.getElementById('cf-message').value = '';
+  setTimeout(() => successEl.classList.remove('show'), 5000);
+}
+</script>
+</body>
+</html>
